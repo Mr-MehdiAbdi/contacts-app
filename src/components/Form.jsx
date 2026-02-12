@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { toast } from "sonner";
 
 import { v4 as uuidv4 } from 'uuid';
 
@@ -23,7 +24,7 @@ function Form({setContacts}) {
          }
         if(!data.phone.trim()) {
             error.phone="Phone is required";
-        } else if(!/^\d{10}$/.test(data.phone)){
+        } else if(!/^\d{7,15}$/.test(data.phone)){
             error.phone="Phone is invalid";
         }
         return error;
@@ -46,6 +47,7 @@ function Form({setContacts}) {
     };
     setContacts((contacts)=>[...contacts,contactWithId]);
     console.log(contactWithId);
+    toast.success("Contact added");
     
     setContact({
         name:"",
@@ -76,8 +78,8 @@ function Form({setContacts}) {
             <span className="text-sm text-red-600">{error.lastName}</span>
           )}
         <input type="email"   value={contact.email} onChange={changeHandler} placeholder="Email" name="email" className="rounded border border-slate-200 px-3 py-2 outline-none transition focus:ring-1"/>
-        <input type="phone"    value={contact.phone} onChange={changeHandler} placeholder="Phone" name="phone" className="rounded border border-slate-200 px-3 py-2 outline-none transition focus:ring-1"/>
-        <button type="submit"    onChange={changeHandler} className="rounded bg-blue-500 text-white px-2 py-3 mt-3 hover:bg-blue-600 transition-all" >Add Contact</button>
+        <input type="tel"    value={contact.phone} onChange={changeHandler} placeholder="Phone" name="phone" className="rounded border border-slate-200 px-3 py-2 outline-none transition focus:ring-1"/>
+        <button type="submit" className="rounded bg-blue-500 text-white px-2 py-3 mt-3 hover:bg-blue-600 transition-all" >Add Contact</button>
     </div>
     </form>
  
